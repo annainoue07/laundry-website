@@ -12,6 +12,7 @@ page.
 - `pnpm check`: check types and formatting
 - `pnpm format`: fix formatting
 - `pnpm build`: build into `dist/`
+- `pnpm test`: build, then test in Chrome at phone and desktop sizes
 
 Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
 `@astrojs/check` does not support 7 yet.
@@ -22,6 +23,9 @@ Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
   finish if site files have uncommitted changes. See `.claude/settings.json`.
 - `.githooks/pre-commit` blocks commits on `main`, secrets and personal email
   addresses. `pnpm install` turns it on. Never bypass it: fix the cause.
+- GitHub runs the same checks on every pull request. `main` accepts only pull
+  requests whose `checks` job passed. Never weaken a test or that rule to get a
+  change through.
 
 ## Business facts
 
@@ -52,7 +56,8 @@ a paid service. Choose sensible defaults for technical decisions.
 
 ## Done means
 
-- `pnpm check` and `pnpm build` pass.
+- `pnpm check` and `pnpm test` pass, and new pages are added to
+  `tests/site.spec.ts`.
 - Changed pages were viewed in a browser at 375 px and 1280 px wide, with no
   sideways scrolling or console errors.
 - Links and buttons work with a keyboard, and text is easy to read.

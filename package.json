@@ -12,7 +12,8 @@
     "check": "astro check && prettier --check .",
     "astro": "astro",
     "format": "prettier --write .",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git config core.hooksPath .githooks",
+    "test": "playwright test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -21,9 +22,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3"
   },
-  "private": true
+  "private": true,
+  "packageManager": "pnpm@12.4.1"
 }
