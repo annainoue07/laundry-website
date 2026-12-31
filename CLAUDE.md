@@ -9,11 +9,19 @@ page.
 - `pnpm dev`: run the site at http://localhost:4330. In the Claude app, start
   the `laundry-website` preview instead. Use these rather than the
   `astro dev --background` command in `AGENTS.md`.
-- `pnpm check`: check types
+- `pnpm check`: check types and formatting
+- `pnpm format`: fix formatting
 - `pnpm build`: build into `dist/`
 
 Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
 `@astrojs/check` does not support 7 yet.
+
+## Automation
+
+- Edited files are formatted automatically, and `pnpm check` runs before you
+  finish if site files have uncommitted changes. See `.claude/settings.json`.
+- `.githooks/pre-commit` blocks commits on `main`, secrets and personal email
+  addresses. `pnpm install` turns it on. Never bypass it: fix the cause.
 
 ## Business facts
 
