@@ -1,0 +1,26 @@
+#!/bin/sh
+# Stops commits that break the rules in CLAUDE.md. This repository is public.
+
+fail() {
+  echo "Commit blocked: $1" >&2
+  exit 1
+}
+
+[ "$(git branch --show-current)" != "main" ] ||
+  fail "work on a new branch, not main."
+
+for ident in "$(git var GIT_AUTHOR_IDENT)" "$(git var GIT_COMMITTER_IDENT)"; do
+  case "$ident" in
+    *"@users.noreply.github.com>"*) ;;
+    *) fail "set git user.email to your GitHub no-reply address." ;;
+  esac
+done
+
+files=$(git diff --cached --name-only --diff-filter=ACMR |
+  grep -E '(^|/)\.env($|\.)|\.(pem|key|p12|pfx)$|(^|/)id_(rsa|ed25519)$')
+[ -z "$files" ] || fail "these look like secret files: $files"
+
+# File names only, so a secret is never printed.
+files=$(git diff --cached --name-only --diff-filter=ACMR \
+  -G'(-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40}|sk-[A-Za-z0-9_-]{32}|sk_live_[A-Za-z0-9]{16}|AKIA[0-9A-Z]{16}|AIza[A-Za-z0-9_-]{35})')
+[ -z "$files" ] || fail "these seem to contain a password or key: $files"

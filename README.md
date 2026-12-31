@@ -7,7 +7,8 @@ the scope and the facts that still need confirming.
 | --- | --- |
 | `pnpm install` | Install dependencies |
 | `pnpm dev` | Run the site at http://localhost:4330 |
-| `pnpm check` | Check types |
+| `pnpm check` | Check types and formatting |
+| `pnpm format` | Fix formatting |
 | `pnpm build` | Build the finished site into `dist/` |
 
 Business facts live in `src/data/business.ts`.
