@@ -40,8 +40,13 @@ const text = en.common;
         {business.name}
       </a>
       <nav aria-label={text.nav} class="flex gap-5 text-sm font-medium sm:gap-8 sm:text-base">
-        <a href="/#services" class="flex min-h-11 items-center hover:underline">
-          {text.services}
+        <a
+          href="/services/"
+          aria-current={Astro.url.pathname.startsWith('/services') ? 'page' : undefined}
+          class="flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline"
+        >
+          <span class="sm:hidden">{text.servicesShort}</span>
+          <span class="hidden sm:inline">{text.services}</span>
         </a>
         <a href="/#visit" class="flex min-h-11 items-center hover:underline">
           <span class="sm:hidden">{text.visitShort}</span>

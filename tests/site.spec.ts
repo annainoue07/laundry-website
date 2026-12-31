@@ -1,10 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { business } from '../src/data/business';
+import { prices } from '../src/data/prices';
 
 // Add every new page here.
 const pages = [
   { path: '/', status: 200 },
+  { path: '/services/', status: 200 },
   { path: '/missing-page', status: 404 },
 ];
 
@@ -55,3 +57,23 @@ for (const { path, status } of pages) {
     }
   });
 }
+
+test('sample prices are labeled and hidden from search engines', async ({ page }) => {
+  await page.goto('/services/');
+  const notice = page.locator('#sample-notice');
+  if (!prices.sample) return expect(notice).toHaveCount(0);
+  await expect(notice).toBeVisible();
+  await expect(page.getByText('Sample', { exact: true })).toHaveCount(4);
+  for (const { path } of pages) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  }
+});
+
+test('the home page and menu lead to the prices', async ({ page }) => {
+  for (const name of [/see prices/i, /^(services and )?prices$/i]) {
+    await page.goto('/');
+    await page.getByRole('link', { name }).click();
+    await expect(page).toHaveURL(/\/services\/$/);
+  }
+});
