@@ -6,6 +6,10 @@ dist/
 # dependencies
 node_modules/
 
+# Cloudflare local files
+.wrangler/
+.dev.vars*
+
 # test output
 test-results/
 playwright-report/

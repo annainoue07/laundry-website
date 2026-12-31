@@ -1,0 +1,36 @@
+---
+import { business } from '../data/business';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title={`Page not found | ${business.name}`}
+  description={`This page does not exist. Visit the ${business.name} home page instead.`}
+>
+  <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Page not found</h1>
+    <p class="mt-6 text-xl text-slate-700">
+      The page may have moved, or the address may be mistyped.
+    </p>
+    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+      <a
+        href="/"
+        class="rounded-lg bg-sky-800 px-6 py-4 text-center font-semibold text-white hover:bg-sky-900"
+      >
+        Go to the home page
+      </a>
+      <a
+        href={business.directionsUrl}
+        class="rounded-lg border border-sky-800 px-6 py-4 text-center font-semibold text-sky-800 hover:bg-sky-50"
+      >
+        Get directions
+      </a>
+      <a
+        href={business.phone.href}
+        class="rounded-lg border border-sky-800 px-6 py-4 text-center font-semibold text-sky-800 hover:bg-sky-50"
+      >
+        Call {business.phone.display}
+      </a>
+    </div>
+  </main>
+</Base>

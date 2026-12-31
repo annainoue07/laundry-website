@@ -83,7 +83,7 @@ page, and a contact form (visitors call or message instead).
 - **One typed file for business facts and prices**: a price changes in one place
 - **Astro built-in language routing**: English at `/`, Spanish at `/es/`, Armenian at `/hy/`
 - **Playwright**: automated checks in a real browser
-- **Static hosting**: no server or database; provider chosen at launch
+- **Cloudflare Workers static hosting**: no server or database
 
 ## Done means
 
