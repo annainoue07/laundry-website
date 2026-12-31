@@ -1,0 +1,83 @@
+# Laundry website: version 1 spec
+
+Items marked `TODO` are facts only the owner knows. Never invent them or publish
+the site while any remain.
+
+## Goal
+
+A visitor on a phone can find out what we do, what it costs, when we are open
+and where we are, then call, message or get directions in one tap.
+
+## Business facts
+
+Looked up on 2026-12-30. "Listed" means it came from public listings and the
+owner has not confirmed it yet.
+
+| Fact | Value | Status |
+| --- | --- | --- |
+| Business name | Laundry World | Owner |
+| Address | 301 N Verdugo Rd, Glendale, CA 91206 | Listed: Google, MapQuest |
+| Phone | (818) 662-9991 | Listed: Google, MapQuest |
+| Opening hours | Every day, 5 AM to 12 AM (midnight) | Listed: Google, MapQuest |
+| Holiday hours | New Year's Eve 2026: 5 AM to 1 AM | Listed: Google |
+| Accessibility | Wheelchair accessible entrance and parking lot | Listed: Google |
+| Parking | Small free lot, street parking | Customer reviews |
+| Wi-Fi | Yes | Listed: MapQuest |
+| Vending machines | Yes | Yelp photo caption, on MapQuest |
+| Payment | Reloadable card, loaded with cash | Customer reviews |
+| Messaging and email | TODO | |
+| Site language(s) | English (assumed) | |
+| Currency | USD | From location |
+| Logo and photos | TODO: use the owner's own, not photos from Google or Yelp | |
+| Domain name | TODO: no official website found | |
+
+## Services and prices
+
+Do not publish prices from reviews. They conflict and may be out of date.
+
+| Service | Price | Status |
+| --- | --- | --- |
+| Self-service washers, several sizes | TODO | Listed: MapQuest, reviews |
+| Self-service dryers | TODO | Listed: MapQuest, reviews |
+| Wash and fold (drop-off) | TODO | Listed: MapQuest; owner to confirm |
+| Detergent and supplies | TODO | Listed: MapQuest, review |
+
+Dry cleaning, ironing, and pickup and delivery: no evidence found, so leave out
+unless the owner confirms them.
+
+## Pages
+
+1. **Home**: what we do, main services, opening hours, call and directions buttons
+2. **Services and prices**: the full table above
+3. **About**: short story and photos
+4. **Contact**: address, map link, hours, phone, messaging, email
+5. **FAQ**: how the payment card works, last wash and last dry times, parking,
+   refunds for machine problems, wash and fold turnaround
+6. **Not found (404)**: a link back home
+
+Call and directions buttons stay easy to reach on every page on a phone.
+
+## Not in version 1
+
+Online booking, payments, customer accounts, delivery tracking, a blog, an admin
+page, and a contact form (visitors call or message instead).
+
+## Technical choices
+
+- **Astro with TypeScript**: produces fast, plain pages, suited to an information site
+- **Tailwind CSS**: consistent styling
+- **One typed file for business facts and prices**: a price changes in one place
+- **Playwright**: automated checks in a real browser
+- **Static hosting**: no server or database; provider chosen at launch
+
+## Done means
+
+- [ ] Every page works at 375 px and 1280 px wide with no sideways scrolling
+- [ ] Call, message, email and directions links open the correct destination
+- [ ] Lint, type checks, browser tests and build pass
+- [ ] Lighthouse mobile scores are 90 or higher in all categories
+- [ ] Text contrast and keyboard navigation meet WCAG 2.2 AA
+- [ ] Each page has a title and description; LocalBusiness structured data is valid
+- [ ] The owner has confirmed every "Listed" and review-based fact
+- [ ] No `TODO` or placeholder text remains
+- [ ] The owner has approved prices and wording
