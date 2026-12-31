@@ -12,5 +12,5 @@ export default defineConfig({
     { name: 'phone', use: { viewport: { width: 375, height: 812 }, isMobile: true } },
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
   ],
-  webServer: { command: 'pnpm build && pnpm astro preview --port 4331', url },
+  webServer: { command: 'pnpm build && pnpm astro preview --port 4331 --ignore-lock', url },
 });
