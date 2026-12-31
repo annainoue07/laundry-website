@@ -3,16 +3,23 @@ import { expect, test } from '@playwright/test';
 import { business } from '../src/data/business';
 
 // Add every new page here.
-const pages = ['/'];
+const pages = [
+  { path: '/', status: 200 },
+  { path: '/missing-page', status: 404 },
+];
 
-for (const path of pages) {
+for (const { path, status } of pages) {
   test(`${path} loads cleanly, fits the screen and is accessible`, async ({ page }) => {
     const errors: string[] = [];
-    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+    page.on('console', (message) => {
+      // Chrome logs the expected 404 of the missing page itself as an error.
+      const expected = status === 404 && message.location().url.endsWith(path);
+      if (message.type() === 'error' && !expected) errors.push(message.text());
+    });
     page.on('pageerror', (error) => errors.push(error.message));
 
     const response = await page.goto(path);
-    expect(response?.status()).toBe(200);
+    expect(response?.status()).toBe(status);
     await expect(page).toHaveTitle(/\S/);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);

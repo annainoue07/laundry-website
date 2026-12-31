@@ -27,6 +27,14 @@ Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
   requests whose `checks` job passed. Never weaken a test or that rule to get a
   change through.
 
+## Hosting
+
+- Cloudflare Workers serves `dist/`, set up in `wrangler.jsonc`. Cloudflare
+  builds from GitHub, so never run `wrangler deploy` or `wrangler preview` by
+  hand.
+- Merging to `main` updates the public site. Give the project lead the pull
+  request's preview link and ask them to look before approving.
+
 ## Business facts
 
 - Never invent or guess a price, time, service, policy or claim. If it is

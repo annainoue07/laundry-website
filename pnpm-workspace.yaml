@@ -1,0 +1,4 @@
+# Install scripts stay off: neither package needs its script here.
+allowBuilds:
+  esbuild: false
+  workerd: false
