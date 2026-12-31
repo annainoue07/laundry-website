@@ -1,0 +1,27 @@
+---
+import Machine from './Machine.astro';
+---
+
+<svg viewBox="0 0 720 484" class="block w-full" aria-hidden="true">
+  <defs>
+    <clipPath id="door">
+      <circle cx="100" cy="170" r="60"></circle>
+    </clipPath>
+  </defs>
+  <Machine transform="translate(30 214) scale(.9)" clothes={['#ff6b57', '#fff', '#ffd02e']} />
+  <Machine transform="translate(222 124) scale(1.2)" clothes={['#ffd02e', '#6fb1ff', '#fff']} />
+  <Machine transform="translate(474 34) scale(1.5)" clothes={['#fff', '#ff6b57', '#6fb1ff']} />
+  <g transform="translate(0 -8)">
+    <path d="M58 404c10-34 46-30 58-14 14-26 62-20 66 14z" fill="#fff"></path>
+    <path d="M104 404c4-26 36-34 52-14 8 4 10 10 10 14z" fill="#ff6b57"></path>
+    <path d="M44 402h152l-16 90H60z" fill="#ffd02e"></path>
+    <path d="M168 402h28l-16 90h-22z" fill="#e0a800"></path>
+    <path
+      d="M78 424l5 48M104 424l2 48M130 424l-1 48"
+      stroke="#b98600"
+      stroke-width="7"
+      stroke-linecap="round"
+    ></path>
+    <rect x="36" y="394" width="168" height="16" rx="8" fill="#ffe07a"></rect>
+  </g>
+</svg>

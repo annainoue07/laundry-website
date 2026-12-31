@@ -1,0 +1,54 @@
+---
+interface Props {
+  name: 'washer' | 'dryer' | 'fold' | 'detergent';
+}
+
+const { name } = Astro.props;
+---
+
+<svg viewBox="8 4 80 88" class="h-22 w-20" aria-hidden="true">
+  {(name === 'washer' || name === 'dryer') && (
+    <>
+      <rect x="12" y="6" width="72" height="86" rx="8" fill="#1650cf" />
+      <path d="M22 18h20" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+      <circle cx="70" cy="18" r="5" fill="#ffd02e" />
+      <circle cx="48" cy="56" r="27" fill="#fff" />
+      <circle cx="48" cy="56" r="20" fill="#0c1f4a" />
+    </>
+  )}
+  {name === 'washer' && <path d="M28 56q10-7 20 0t20 0a20 20 0 0 1-40 0" fill="#6fb1ff" />}
+  {name === 'dryer' && (
+    <path
+      d="M39 68q-6-6 0-12t0-12M49 68q-6-6 0-12t0-12M59 68q-6-6 0-12t0-12"
+      fill="none"
+      stroke="#ffd02e"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+  )}
+  {name === 'fold' && (
+    <>
+      <rect x="8" y="70" width="80" height="20" rx="10" fill="#1650cf" />
+      <rect x="12" y="48" width="72" height="20" rx="10" fill="#ffd02e" />
+      <rect x="8" y="26" width="80" height="20" rx="10" fill="#ff6b57" />
+      <path
+        d="M52 80h26M52 58h22M52 36h26"
+        stroke="#0c1f4a"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+    </>
+  )}
+  {name === 'detergent' && (
+    <>
+      <rect x="26" y="4" width="26" height="18" rx="4" fill="#ff6b57" />
+      <path
+        fill-rule="evenodd"
+        d="M24 22h30c18 4 28 16 28 32v30a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V36c0-8 4-14 10-14m34 14v18h12c0-10-5-15-12-18"
+        fill="#1650cf"
+      />
+      <circle cx="42" cy="68" r="15" fill="#fff" />
+      <path d="M42 57c6 8 8 10 8 14a8 8 0 0 1-16 0c0-4 2-6 8-14" fill="#6fb1ff" />
+    </>
+  )}
+</svg>

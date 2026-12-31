@@ -38,13 +38,20 @@ for (const { path, status } of pages) {
 
   test(`${path} has working call and directions buttons`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.getByRole('link', { name: /call/i })).toHaveAttribute(
-      'href',
-      business.phone.href,
-    );
-    await expect(page.getByRole('link', { name: /directions/i })).toHaveAttribute(
-      'href',
-      business.directionsUrl,
-    );
+    // Pages may repeat these links, and every copy must be right.
+    for (const [name, href] of [
+      [/call/i, business.phone.href],
+      [/directions/i, business.directionsUrl],
+    ] as const) {
+      const links = page.getByRole('link', { name });
+      const visibleWithoutScrolling = await links.evaluateAll((all) =>
+        all.some((link) => {
+          const { top, bottom } = link.getBoundingClientRect();
+          return top >= 0 && bottom <= window.innerHeight;
+        }),
+      );
+      expect(visibleWithoutScrolling, `${name} without scrolling`).toBe(true);
+      for (const link of await links.all()) await expect(link).toHaveAttribute('href', href);
+    }
   });
 }
