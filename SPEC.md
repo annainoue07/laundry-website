@@ -15,7 +15,7 @@ owner has not confirmed it yet.
 
 | Fact | Value | Status |
 | --- | --- | --- |
-| Business name | Laundry World | Owner |
+| Business name | Laundry World | Given by project lead |
 | Address | 301 N Verdugo Rd, Glendale, CA 91206 | Listed: Google, MapQuest |
 | Phone | (818) 662-9991 | Listed: Google, MapQuest |
 | Opening hours | Every day, 5 AM to 12 AM (midnight) | Listed: Google, MapQuest |
@@ -26,7 +26,7 @@ owner has not confirmed it yet.
 | Vending machines | Yes | Yelp photo caption, on MapQuest |
 | Payment | Reloadable card, loaded with cash | Customer reviews |
 | Messaging and email | TODO | |
-| Site language(s) | English (assumed) | |
+| Site languages | English, Spanish, Armenian | Chosen by project lead |
 | Currency | USD | From location |
 | Logo and photos | TODO: use the owner's own, not photos from Google or Yelp | |
 | Domain name | TODO: no official website found | |
@@ -44,6 +44,20 @@ Do not publish prices from reviews. They conflict and may be out of date.
 
 Dry cleaning, ironing, and pickup and delivery: no evidence found, so leave out
 unless the owner confirms them.
+
+## Questions for the owner
+
+- [ ] Are the address, phone number and daily hours correct?
+- [ ] Are the Wi-Fi, parking, vending and wheelchair access details correct?
+- [ ] Is drop-off wash and fold offered? What are the price and turnaround time?
+- [ ] What are the current washer prices by size, and the dryer price?
+- [ ] What times are the last wash and last dry?
+- [ ] How do customers pay, and can they get unused card balance back?
+- [ ] What should customers do when a machine fails or they need a refund?
+- [ ] Which email address or text number, if any, should be shown?
+- [ ] Is there a logo, and are there photos we have permission to use?
+- [ ] Is there a domain name?
+- [ ] Who can check the Spanish and Armenian text?
 
 ## Pages
 
@@ -67,6 +81,7 @@ page, and a contact form (visitors call or message instead).
 - **Astro with TypeScript**: produces fast, plain pages, suited to an information site
 - **Tailwind CSS**: consistent styling
 - **One typed file for business facts and prices**: a price changes in one place
+- **Astro built-in language routing**: English at `/`, Spanish at `/es/`, Armenian at `/hy/`
 - **Playwright**: automated checks in a real browser
 - **Static hosting**: no server or database; provider chosen at launch
 
@@ -80,4 +95,5 @@ page, and a contact form (visitors call or message instead).
 - [ ] Each page has a title and description; LocalBusiness structured data is valid
 - [ ] The owner has confirmed every "Listed" and review-based fact
 - [ ] No `TODO` or placeholder text remains
+- [ ] A fluent speaker has checked the Spanish and Armenian text
 - [ ] The owner has approved prices and wording

@@ -1,0 +1,63 @@
+# Laundry World website
+
+Information site for a self-service laundromat in Glendale, CA, built for the
+business owner. `SPEC.md` defines the scope. Read it before adding or changing a
+page.
+
+## Commands
+
+- `pnpm dev`: run the site at http://localhost:4330. In the Claude app, start
+  the `laundry-website` preview instead. Use these rather than the
+  `astro dev --background` command in `AGENTS.md`.
+- `pnpm check`: check types
+- `pnpm build`: build into `dist/`
+
+Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
+`@astrojs/check` does not support 7 yet.
+
+## Business facts
+
+- Never invent or guess a price, time, service, policy or claim. If it is
+  missing, add it to "Questions for the owner" in `SPEC.md`.
+- Facts that appear on the site live in `src/data/business.ts`. Do not repeat
+  them in pages.
+- When the owner confirms a fact, update its status in `SPEC.md` too.
+- Do not use photos or review text from Google or Yelp.
+- Keep the `noindex` tag until launch.
+
+## Languages
+
+- English, Spanish and Armenian. Write English first.
+- Keep page text separate from layout so every page can be translated.
+- Mark Spanish and Armenian text as a draft until a fluent speaker checks it.
+
+## Workflow
+
+1. Start from an up-to-date `main` on a new branch. Never commit to `main`.
+2. Make one small change per branch.
+3. Check it against "Done means" below, then open a pull request.
+4. Stop and ask for approval. Never merge without a clear yes for that pull
+   request.
+
+Always ask before spending money, putting the site live, deleting data or adding
+a paid service. Choose sensible defaults for technical decisions.
+
+## Done means
+
+- `pnpm check` and `pnpm build` pass.
+- Changed pages were viewed in a browser at 375 px and 1280 px wide, with no
+  sideways scrolling or console errors.
+- Links and buttons work with a keyboard, and text is easy to read.
+- `SPEC.md` and this file still match the project.
+
+## This repository is public
+
+Never commit passwords, keys, `.env` files, personal contact details, customer
+information or private messages from the owner.
+
+## Talking to the project lead
+
+The project lead is not an engineer. Keep it plain and short: what changed, what
+they need to do, and what comes next. Give one step at a time.
+
+@AGENTS.md
