@@ -1,36 +1,31 @@
 ---
 import { business } from '../data/business';
 import Base from '../layouts/Base.astro';
+import { en } from '../text/en';
+
+const { common, notFound } = en;
 ---
 
-<Base
-  title={`Page not found | ${business.name}`}
-  description={`This page does not exist. Visit the ${business.name} home page instead.`}
->
-  <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Page not found</h1>
-    <p class="mt-6 text-xl text-slate-700">
-      The page may have moved, or the address may be mistyped.
-    </p>
-    <div class="mt-10 flex flex-col gap-4 sm:flex-row">
-      <a
-        href="/"
-        class="rounded-lg bg-sky-800 px-6 py-4 text-center font-semibold text-white hover:bg-sky-900"
-      >
-        Go to the home page
+<Base title={notFound.title} description={notFound.description}>
+  <section class="on-dark gutter flex grow flex-col justify-center bg-brand py-16 text-white">
+    <h1 class="text-4xl font-bold sm:text-5xl">{notFound.heading}</h1>
+    <p class="mt-5 text-lg sm:text-xl">{notFound.intro}</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/" class="button bg-sun text-ink hover:bg-sun-light">
+        {notFound.home}
       </a>
       <a
         href={business.directionsUrl}
-        class="rounded-lg border border-sky-800 px-6 py-4 text-center font-semibold text-sky-800 hover:bg-sky-50"
+        class="button hidden border-2 border-white hover:bg-brand-dark sm:flex"
       >
-        Get directions
+        {common.directions}
       </a>
       <a
         href={business.phone.href}
-        class="rounded-lg border border-sky-800 px-6 py-4 text-center font-semibold text-sky-800 hover:bg-sky-50"
+        class="button hidden border-2 border-white hover:bg-brand-dark sm:flex"
       >
-        Call {business.phone.display}
+        {common.call}
       </a>
     </div>
-  </main>
+  </section>
 </Base>

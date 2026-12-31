@@ -48,7 +48,8 @@ Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
 ## Languages
 
 - English, Spanish and Armenian. Write English first.
-- Keep page text separate from layout so every page can be translated.
+- Page text lives in `src/text/en.ts`, separate from layout, so every page can be
+  translated.
 - Mark Spanish and Armenian text as a draft until a fluent speaker checks it.
 
 ## Workflow

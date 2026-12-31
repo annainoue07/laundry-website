@@ -1,1 +1,58 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/rubik';
+
+@theme {
+  --font-sans: 'Rubik Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0c1f4a;
+  --color-brand: #1650cf;
+  --color-brand-dark: #0f3da3;
+  --color-sun: #ffd02e;
+  --color-sun-light: #ffe07a;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@utility gutter {
+  padding-inline: max(5vw, 1.25rem);
+}
+
+@utility button {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+@keyframes tumble {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tumble {
+  transform-origin: 100px 170px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Stops within 5 seconds, as WCAG 2.2.2 requires. */
+  .tumble {
+    animation: tumble 4.5s ease-out;
+  }
+}

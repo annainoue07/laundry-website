@@ -1,4 +1,6 @@
 ---
+import { business } from '../data/business';
+import { en } from '../text/en';
 import '../styles/global.css';
 
 interface Props {
@@ -7,6 +9,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const text = en.common;
 ---
 
 <!doctype html>
@@ -20,7 +23,48 @@ const { title, description } = Astro.props;
     <!-- Remove at launch, once the owner has confirmed the facts in SPEC.md. -->
     <meta name="robots" content="noindex" />
   </head>
-  <body class="bg-white text-slate-900 antialiased">
-    <slot />
+  <body class="flex min-h-screen flex-col bg-white pb-20 text-ink antialiased sm:pb-0">
+    <a
+      href="#content"
+      class="button sr-only bg-sun focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-20 focus:px-6 focus:py-2"
+    >
+      {text.skip}
+    </a>
+    <header class="gutter sticky top-0 z-10 flex min-h-16 items-center justify-between gap-4 bg-white">
+      <a href="/" class="flex min-h-11 items-center gap-2 text-lg font-bold whitespace-nowrap">
+        <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
+          <circle cx="16" cy="16" r="16" fill="#1650cf"></circle>
+          <circle cx="16" cy="16" r="10.5" fill="#fff"></circle>
+          <path d="M5.5 16q5-4 10.5 0t10.5 0a10.5 10.5 0 0 1-21 0" fill="#ffd02e"></path>
+        </svg>
+        {business.name}
+      </a>
+      <nav aria-label={text.nav} class="flex gap-5 text-sm font-medium sm:gap-8 sm:text-base">
+        <a href="/#services" class="flex min-h-11 items-center hover:underline">
+          {text.services}
+        </a>
+        <a href="/#visit" class="flex min-h-11 items-center hover:underline">
+          <span class="sm:hidden">{text.visitShort}</span>
+          <span class="hidden sm:inline">{text.visit}</span>
+        </a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1" class="flex grow flex-col outline-none">
+      <slot />
+    </main>
+    <footer class="on-dark gutter flex flex-col gap-2 bg-ink py-10 text-white sm:flex-row sm:justify-between">
+      <p class="font-bold">{business.name}</p>
+      <p>
+        {business.street}, {business.cityStateZip}
+      </p>
+    </footer>
+    <div class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-2 gap-3 border-t border-ink/15 bg-white p-3 sm:hidden">
+      <a href={business.directionsUrl} class="button bg-brand px-3 text-white">
+        {text.directions}
+      </a>
+      <a href={business.phone.href} class="button border-2 border-brand px-3 text-brand">
+        {text.callShort}
+      </a>
+    </div>
   </body>
 </html>
