@@ -1,0 +1,118 @@
+---
+import SampleTag from '../components/SampleTag.astro';
+import { business } from '../data/business';
+import { formatPrice, prices } from '../data/prices';
+import Base from '../layouts/Base.astro';
+import { en } from '../text/en';
+
+const { common, services } = en;
+const { washers, dryer, washAndFold, supplies } = prices;
+const largest = Math.max(...washers.map(({ pounds }) => pounds));
+---
+
+<Base title={services.title} description={services.description}>
+  <section class="on-dark gutter border-b-8 border-ink bg-brand py-10 text-white sm:py-14">
+    <h1 class="text-4xl leading-[1.05] font-bold sm:text-5xl">{services.heading}</h1>
+    <p class="mt-4 max-w-xl text-lg sm:text-xl">{services.intro}</p>
+    <div class="mt-8 hidden flex-wrap gap-4 sm:flex">
+      <a href={business.directionsUrl} class="button bg-sun text-ink hover:bg-sun-light">
+        {common.directions}
+      </a>
+      <a href={business.phone.href} class="button border-2 border-white hover:bg-brand-dark">
+        {common.call}
+      </a>
+    </div>
+  </section>
+
+  {prices.sample && (
+    <p id="sample-notice" class="gutter bg-ink py-4 text-lg font-semibold text-white">
+      {services.sampleNotice}
+    </p>
+  )}
+
+  <section class="gutter grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_2fr]">
+    <div>
+      <h2 id="washers" class="text-3xl font-bold sm:text-4xl">
+        {services.washers}
+        <SampleTag />
+      </h2>
+      <p class="mt-3 text-lg">{services.washersDetail}</p>
+    </div>
+    <table class="w-full text-left text-lg sm:text-xl" aria-labelledby="washers">
+      <thead class="text-base">
+        <tr class="border-b-2 border-ink">
+          <th scope="col" class="py-3 font-semibold">
+            {services.size}
+          </th>
+          <th scope="col" class="py-3 font-semibold">
+            {services.holds}
+          </th>
+          <th scope="col" class="py-3 text-right font-semibold">
+            {services.price}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {washers.map(({ size, pounds, price }) => (
+          <tr class="border-b border-ink/20">
+            <th scope="row" class="py-3 font-semibold">
+              <span class="flex items-center gap-3 sm:gap-5">
+                <svg viewBox="0 0 64 64" class="size-12 shrink-0 sm:size-16" aria-hidden="true">
+                  <g
+                    transform={`translate(32 32) scale(${Math.sqrt(pounds / largest).toFixed(3)})`}
+                  >
+                    <circle r="31" fill="#1650cf" />
+                    <circle r="23" fill="#fff" />
+                    <path d="M-23 0q11-8 23 0t23 0a23 23 0 0 1-46 0" fill="#6fb1ff" />
+                  </g>
+                </svg>
+                {services.sizes[size]}
+              </span>
+            </th>
+            <td class="py-3">{services.pounds(pounds)}</td>
+            <td class="py-3 text-right text-2xl font-bold tabular-nums sm:text-3xl">
+              {formatPrice(price)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="gutter grid gap-12 bg-sun py-14 sm:grid-cols-2 sm:py-20">
+    <div>
+      <h2 class="text-3xl font-bold sm:text-4xl">
+        {services.dryers}
+        <SampleTag />
+      </h2>
+      <p class="mt-6 text-6xl font-bold tabular-nums sm:text-7xl">{formatPrice(dryer.price)}</p>
+      <p class="mt-2 text-xl">{services.perMinutes(dryer.minutes)}</p>
+    </div>
+    <div>
+      <h2 class="text-3xl font-bold sm:text-4xl">
+        {services.washAndFold}
+        <SampleTag />
+      </h2>
+      <p class="mt-6 text-6xl font-bold tabular-nums sm:text-7xl">
+        {formatPrice(washAndFold.pricePerPound)}
+      </p>
+      <p class="mt-2 text-xl">{services.perPound}</p>
+      <p class="mt-4 text-lg">{services.washAndFoldDetail(washAndFold.minimumPounds)}</p>
+    </div>
+  </section>
+
+  <section class="gutter grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_2fr]">
+    <h2 class="text-3xl font-bold sm:text-4xl">
+      {services.supplies}
+      <SampleTag />
+    </h2>
+    <dl class="text-lg sm:text-xl">
+      {supplies.map(({ item, price }) => (
+        <div class="flex items-baseline justify-between gap-4 border-b border-ink/20 py-4">
+          <dt class="font-semibold">{services.items[item]}</dt>
+          <dd class="text-2xl font-bold tabular-nums">{formatPrice(price)}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Base>

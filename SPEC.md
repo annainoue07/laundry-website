@@ -1,7 +1,7 @@
 # Laundry website: version 1 spec
 
-Items marked `TODO` are facts only the owner knows. Never invent them or publish
-the site while any remain.
+Items marked `TODO` are facts only the owner knows. Do not launch the site while
+any remain, or while any page shows sample data.
 
 ## Goal
 
@@ -34,6 +34,9 @@ owner has not confirmed it yet.
 ## Services and prices
 
 Do not publish prices from reviews. They conflict and may be out of date.
+
+Until the owner answers, the page shows made-up sample prices, machine sizes and
+a wash and fold minimum, all labeled "Sample". They live in `src/data/prices.ts`.
 
 | Service | Price | Status |
 | --- | --- | --- |
@@ -94,6 +97,6 @@ page, and a contact form (visitors call or message instead).
 - [ ] Text contrast and keyboard navigation meet WCAG 2.2 AA
 - [ ] Each page has a title and description; LocalBusiness structured data is valid
 - [ ] The owner has confirmed every "Listed" and review-based fact
-- [ ] No `TODO` or placeholder text remains
+- [ ] No `TODO`, placeholder text or sample data remains
 - [ ] A fluent speaker has checked the Spanish and Armenian text
 - [ ] The owner has approved prices and wording
