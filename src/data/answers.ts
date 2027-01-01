@@ -9,5 +9,5 @@ export const answers = {
   balance: { sample: true as boolean },
   lastLoads: { sample: true as boolean, wash: '10:30 PM', dry: '11:15 PM' },
   problems: { sample: true as boolean },
-  washAndFold: { sample: true as boolean, ready: 'the next day' },
+  washAndFold: { sample: true as boolean, ready: 'the next day' as const },
 };

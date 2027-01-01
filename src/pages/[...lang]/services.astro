@@ -1,11 +1,14 @@
 ---
-import PageHero from '../components/PageHero.astro';
-import SampleTag from '../components/SampleTag.astro';
-import { formatPrice, prices } from '../data/prices';
-import Base from '../layouts/Base.astro';
-import { en } from '../text/en';
+import PageHero from '../../components/PageHero.astro';
+import SampleTag from '../../components/SampleTag.astro';
+import { formatPrice, prices } from '../../data/prices';
+import Base from '../../layouts/Base.astro';
+import { languagePaths, useLanguage } from '../../text';
 
-const { services } = en;
+export const getStaticPaths = () => languagePaths;
+
+const { text } = useLanguage(Astro.currentLocale);
+const { services } = text;
 const { washers, dryer, washAndFold, supplies } = prices;
 const largest = Math.max(...washers.map(({ pounds }) => pounds));
 ---

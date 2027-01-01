@@ -3,17 +3,24 @@ import { expect, test } from '@playwright/test';
 import { answers } from '../src/data/answers';
 import { business } from '../src/data/business';
 import { prices } from '../src/data/prices';
+import { en } from '../src/text/en';
+import { es } from '../src/text/es';
 
-// Add every new page here.
-const pages = [
-  { path: '/', status: 200 },
-  { path: '/services/', status: 200 },
-  { path: '/contact/', status: 200 },
-  { path: '/faq/', status: 200 },
-  { path: '/missing-page', status: 404 },
+const languages = [
+  { lang: 'en', prefix: '', text: en },
+  { lang: 'es', prefix: '/es', text: es },
 ];
 
-for (const { path, status } of pages) {
+// Add every new page here. Each one is tested in every language.
+const translated = ['/', '/services/', '/contact/', '/faq/'];
+const pages = [
+  ...languages.flatMap(({ lang, prefix, text }) =>
+    translated.map((path) => ({ path: prefix + path, status: 200, lang, text })),
+  ),
+  { path: '/missing-page', status: 404, lang: 'en', text: en },
+];
+
+for (const { path, status, lang, text } of pages) {
   test(`${path} loads cleanly, fits the screen and is accessible`, async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (message) => {
@@ -25,6 +32,8 @@ for (const { path, status } of pages) {
 
     const response = await page.goto(path);
     expect(response?.status()).toBe(status);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('#draft-notice')).toHaveCount(text.common.draftNotice ? 1 : 0);
     await expect(page).toHaveTitle(/\S/);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
@@ -45,8 +54,8 @@ for (const { path, status } of pages) {
     await page.goto(path);
     // Pages may repeat these links, and every copy must be right.
     for (const [name, href] of [
-      [/call/i, business.phone.href],
-      [/directions/i, business.directionsUrl],
+      [text.common.callShort, business.phone.href],
+      [text.common.directions, business.directionsUrl],
     ] as const) {
       const links = page.getByRole('link', { name });
       const visibleWithoutScrolling = await links.evaluateAll((all) =>
@@ -69,16 +78,21 @@ const samples = [
   { path: '/faq/', sample: sampleAnswers > 0, labels: sampleAnswers },
 ];
 
-for (const { path, sample, labels } of samples) {
-  test(`${path} labels its sample data`, async ({ page }) => {
-    await page.goto(path);
-    await expect(page.locator('#sample-notice')).toHaveCount(sample ? 1 : 0);
-    await expect(page.getByText('Sample', { exact: true })).toHaveCount(sample ? labels : 0);
-  });
+for (const { prefix, text } of languages) {
+  for (const { path, sample, labels } of samples) {
+    test(`${prefix}${path} labels its sample data`, async ({ page }) => {
+      await page.goto(prefix + path);
+      await expect(page.locator('#sample-notice')).toHaveCount(sample ? 1 : 0);
+      const tags = page.getByText(text.common.sample, { exact: true });
+      await expect(tags).toHaveCount(sample ? labels : 0);
+    });
+  }
 }
 
-test('pages are hidden from search engines while samples remain', async ({ page }) => {
-  test.skip(!samples.some(({ sample }) => sample), 'no sample data left');
+test('pages are hidden from search engines while samples or drafts remain', async ({ page }) => {
+  const unfinished =
+    samples.some(({ sample }) => sample) || languages.some(({ text }) => text.common.draftNotice);
+  test.skip(!unfinished, 'no samples or drafts left');
   for (const { path } of pages) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
@@ -91,15 +105,33 @@ test('the contact email is a link only when it is real', async ({ page }) => {
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(business.email.sample ? 0 : 1);
 });
 
-test('the home page and menu lead to the other pages', async ({ page }) => {
-  for (const [name, path] of [
-    [/see prices/i, '/services/'],
-    [/^(services and )?prices$/i, '/services/'],
-    [/^contact( and hours)?$/i, '/contact/'],
-    [/^faq$/i, '/faq/'],
-  ] as const) {
-    await page.goto('/');
-    await page.getByRole('link', { name }).click();
+for (const { lang, prefix, text } of languages) {
+  test(`the ${lang} home page and menu lead to the other pages`, async ({ page }) => {
+    const { seePrices } = text.home;
+    const { services, servicesShort, contact, contactShort, faq } = text.common;
+    for (const [names, path] of [
+      [[seePrices], '/services/'],
+      [[services, servicesShort], '/services/'],
+      [[contact, contactShort], '/contact/'],
+      [[faq], '/faq/'],
+    ] as const) {
+      await page.goto(`${prefix}/`);
+      const name = new RegExp(`^(${names.join('|')})$`);
+      await page.getByRole('link', { name }).click();
+      await expect(page).toHaveURL(prefix + path);
+    }
+  });
+}
+
+test('the language link opens the same page in the other language', async ({ page }) => {
+  for (const path of translated) {
+    await page.goto(path);
+    await page.getByRole('link', { name: es.common.languageName }).click();
+    await expect(page).toHaveURL(`/es${path}`);
+    await page.getByRole('link', { name: en.common.languageName }).click();
     await expect(page).toHaveURL(path);
   }
+  await page.goto('/missing-page');
+  await page.getByRole('link', { name: es.common.languageName }).click();
+  await expect(page).toHaveURL('/es/');
 });

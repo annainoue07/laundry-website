@@ -1,11 +1,14 @@
 ---
-import PageHero from '../components/PageHero.astro';
-import SampleTag from '../components/SampleTag.astro';
-import { business } from '../data/business';
-import Base from '../layouts/Base.astro';
-import { en } from '../text/en';
+import PageHero from '../../components/PageHero.astro';
+import SampleTag from '../../components/SampleTag.astro';
+import { business } from '../../data/business';
+import Base from '../../layouts/Base.astro';
+import { languagePaths, useLanguage } from '../../text';
 
-const { common, faq } = en;
+export const getStaticPaths = () => languagePaths;
+
+const { text } = useLanguage(Astro.currentLocale);
+const { common, faq } = text;
 const hasSamples = faq.questions.some(({ sample }) => sample);
 ---
 

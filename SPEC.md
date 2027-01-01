@@ -41,6 +41,9 @@ The Contact page shows a sample email address, set in `src/data/business.ts`.
 The FAQ shows sample answers about payment, unused card balance, last wash and
 dry times, machine problems and wash and fold time, set in `src/data/answers.ts`.
 
+The Spanish pages are a draft and say so at the top, until a fluent speaker checks
+them. Armenian is not started.
+
 | Service | Price | Status |
 | --- | --- | --- |
 | Self-service washers, several sizes | TODO | Listed: MapQuest, reviews |

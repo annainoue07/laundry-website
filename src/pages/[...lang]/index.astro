@@ -1,11 +1,14 @@
 ---
-import MachineScene from '../components/MachineScene.astro';
-import ServiceIcon from '../components/ServiceIcon.astro';
-import { business } from '../data/business';
-import Base from '../layouts/Base.astro';
-import { en } from '../text/en';
+import MachineScene from '../../components/MachineScene.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
+import { business } from '../../data/business';
+import Base from '../../layouts/Base.astro';
+import { languagePaths, useLanguage } from '../../text';
 
-const { common, home } = en;
+export const getStaticPaths = () => languagePaths;
+
+const { text, link: pageLink } = useLanguage(Astro.currentLocale);
+const { common, home } = text;
 ---
 
 <Base title={home.title} description={home.description}>
@@ -43,7 +46,7 @@ const { common, home } = en;
       ))}
     </ul>
     <a
-      href="/services/"
+      href={pageLink('/services/')}
       class="button mt-10 w-full bg-brand text-white hover:bg-brand-dark sm:w-fit"
     >
       {home.seePrices}
