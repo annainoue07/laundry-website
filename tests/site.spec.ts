@@ -108,17 +108,16 @@ test('the contact email is a link only when it is real', async ({ page }) => {
 for (const { lang, prefix, text } of languages) {
   test(`the ${lang} home page and menu lead to the other pages`, async ({ page }) => {
     const { seePrices } = text.home;
-    const { home, services, servicesShort, contact, contactShort, faq } = text.common;
-    for (const [names, path] of [
-      [[home], '/'],
-      [[seePrices], '/services/'],
-      [[services, servicesShort], '/services/'],
-      [[contact, contactShort], '/contact/'],
-      [[faq], '/faq/'],
+    const { home, services, contact, faq } = text.common;
+    for (const [name, path] of [
+      [home, '/'],
+      [seePrices, '/services/'],
+      [services, '/services/'],
+      [contact, '/contact/'],
+      [faq, '/faq/'],
     ] as const) {
       await page.goto(`${prefix}/`);
-      const name = new RegExp(`^(${names.join('|')})$`);
-      await page.getByRole('link', { name }).click();
+      await page.getByRole('link', { name, exact: true }).click();
       await expect(page).toHaveURL(prefix + path);
     }
   });
