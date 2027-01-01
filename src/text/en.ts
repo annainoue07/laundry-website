@@ -16,6 +16,7 @@ export const en = {
     shareImage: `${name}, a laundromat in ${city}, ${state}`,
     skip: 'Skip to content',
     nav: 'Main',
+    home: 'Home',
     services: 'Services and prices',
     servicesShort: 'Prices',
     sample: 'Sample',

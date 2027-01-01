@@ -25,6 +25,7 @@ export const es: Text = {
     shareImage: `${name}, una lavandería en ${city}, ${state}`,
     skip: 'Ir al contenido',
     nav: 'Principal',
+    home: 'Inicio',
     services: 'Servicios y precios',
     servicesShort: 'Precios',
     sample: 'Ejemplo',
