@@ -5,6 +5,8 @@ const { name, city, state, street, cityStateZip, phone, hours } = business;
 const together = (value: string) => value.replaceAll(' ', '\u00a0');
 const times = `${together(hours.opens)} to ${hours.closes}`;
 
+const access = 'Wheelchair accessible entrance and parking lot';
+
 // All English page text. Spanish and Armenian will each get a file like this.
 export const en = {
   common: {
@@ -13,8 +15,8 @@ export const en = {
     services: 'Services and prices',
     servicesShort: 'Prices',
     sample: 'Sample',
-    visit: 'Hours and location',
-    visitShort: 'Hours',
+    contact: 'Contact and hours',
+    contactShort: 'Contact',
     directions: 'Get directions',
     call: `Call ${phone.display}`,
     callShort: 'Call',
@@ -37,7 +39,7 @@ export const en = {
     addressHeading: 'Address',
     phoneHeading: 'Phone',
     amenitiesHeading: 'Good to know',
-    amenities: ['Wi-Fi', 'Wheelchair accessible entrance and parking lot'],
+    amenities: ['Wi-Fi', access],
   },
   services: {
     title: `Services and prices | ${name}`,
@@ -59,6 +61,20 @@ export const en = {
     washAndFoldDetail: (pounds: number) => `Drop off your laundry. ${pounds} lb minimum.`,
     supplies: 'Supplies',
     items: { detergent: 'Detergent', softener: 'Fabric softener', dryerSheets: 'Dryer sheets' },
+  },
+  contact: {
+    title: `Contact and hours | ${name}`,
+    description: `Find ${name} at ${street}, ${cityStateZip}. Call ${phone.display}. Open ${hours.days.toLowerCase()}, ${times}.`,
+    heading: 'Contact and hours',
+    intro: `Call us, or come by at ${together(street)} in ${city}.`,
+    hoursHeading: 'Opening hours',
+    days: hours.days,
+    times,
+    addressHeading: 'Address',
+    access,
+    phoneHeading: 'Phone',
+    emailHeading: 'Email',
+    sampleNotice: 'This is a sample address, not a real one. Please call instead.',
   },
   notFound: {
     title: `Page not found | ${name}`,

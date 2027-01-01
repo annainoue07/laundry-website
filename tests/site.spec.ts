@@ -7,6 +7,7 @@ import { prices } from '../src/data/prices';
 const pages = [
   { path: '/', status: 200 },
   { path: '/services/', status: 200 },
+  { path: '/contact/', status: 200 },
   { path: '/missing-page', status: 404 },
 ];
 
@@ -58,22 +59,42 @@ for (const { path, status } of pages) {
   });
 }
 
-test('sample prices are labeled and hidden from search engines', async ({ page }) => {
-  await page.goto('/services/');
-  const notice = page.locator('#sample-notice');
-  if (!prices.sample) return expect(notice).toHaveCount(0);
-  await expect(notice).toBeVisible();
-  await expect(page.getByText('Sample', { exact: true })).toHaveCount(4);
+// Made-up data must be labeled, and keeps the whole site out of search engines.
+const samples = [
+  { path: '/services/', sample: prices.sample, labels: 4 },
+  { path: '/contact/', sample: business.email.sample, labels: 1 },
+];
+
+for (const { path, sample, labels } of samples) {
+  test(`${path} labels its sample data`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('#sample-notice')).toHaveCount(sample ? 1 : 0);
+    await expect(page.getByText('Sample', { exact: true })).toHaveCount(sample ? labels : 0);
+  });
+}
+
+test('pages are hidden from search engines while samples remain', async ({ page }) => {
+  test.skip(!samples.some(({ sample }) => sample), 'no sample data left');
   for (const { path } of pages) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   }
 });
 
-test('the home page and menu lead to the prices', async ({ page }) => {
-  for (const name of [/see prices/i, /^(services and )?prices$/i]) {
+test('the contact email is a link only when it is real', async ({ page }) => {
+  await page.goto('/contact/');
+  await expect(page.getByText(business.email.address)).toBeVisible();
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(business.email.sample ? 0 : 1);
+});
+
+test('the home page and menu lead to the other pages', async ({ page }) => {
+  for (const [name, path] of [
+    [/see prices/i, '/services/'],
+    [/^(services and )?prices$/i, '/services/'],
+    [/^contact( and hours)?$/i, '/contact/'],
+  ] as const) {
     await page.goto('/');
     await page.getByRole('link', { name }).click();
-    await expect(page).toHaveURL(/\/services\/$/);
+    await expect(page).toHaveURL(path);
   }
 });
