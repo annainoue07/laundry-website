@@ -13,6 +13,7 @@ export const en = {
   common: {
     languageName: 'English',
     draftNotice: '',
+    shareImage: `${name}, a laundromat in ${city}, ${state}`,
     skip: 'Skip to content',
     nav: 'Main',
     home: 'Home',

@@ -1,4 +1,5 @@
 ---
+import ShareTags from '../components/ShareTags.astro';
 import { business } from '../data/business';
 import { useLanguage } from '../text';
 import '../styles/global.css';
@@ -25,9 +26,13 @@ const menu = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <ShareTags title={title} description={description} />
+    <slot name="head" />
     <!-- Remove at launch, once the owner has confirmed the facts in SPEC.md. -->
     <meta name="robots" content="noindex" />
   </head>

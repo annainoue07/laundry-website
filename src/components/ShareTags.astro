@@ -1,0 +1,36 @@
+---
+// What messaging apps and social sites show when someone shares a link, and
+// which address search engines should use for each language.
+import { business } from '../data/business';
+import { useLanguage } from '../text';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const { pathname } = Astro.url;
+const { lang, text, isTranslated, otherLanguage } = useLanguage(Astro.currentLocale);
+const other = otherLanguage(pathname);
+const url = new URL(pathname, Astro.site);
+---
+
+{isTranslated(pathname) && (
+  <>
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang={lang} href={url} />
+    <link rel="alternate" hreflang={other.lang} href={new URL(other.href, Astro.site)} />
+    <meta property="og:url" content={url} />
+  </>
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={business.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+<meta property="og:image" content={new URL('/share.png', Astro.site)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={text.common.shareImage} />
+<meta name="twitter:card" content="summary_large_image" />

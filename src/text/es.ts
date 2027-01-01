@@ -22,6 +22,7 @@ export const es: Text = {
   common: {
     languageName: 'Español',
     draftNotice: 'Borrador: falta que una persona que hable español revise esta traducción.',
+    shareImage: `${name}, una lavandería en ${city}, ${state}`,
     skip: 'Ir al contenido',
     nav: 'Principal',
     home: 'Inicio',
