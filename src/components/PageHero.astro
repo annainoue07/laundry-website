@@ -1,0 +1,28 @@
+---
+import { business } from '../data/business';
+import { en } from '../text/en';
+
+interface Props {
+  heading: string;
+  intro: string;
+}
+
+const { heading, intro } = Astro.props;
+---
+
+<section class="on-dark gutter flex items-center justify-between gap-6 overflow-hidden border-b-8 border-ink bg-brand text-white">
+  <div class="py-10 sm:py-14">
+    <h1 class="text-4xl leading-[1.05] font-bold sm:text-5xl">{heading}</h1>
+    <p class="mt-4 max-w-xl text-lg sm:text-xl">{intro}</p>
+    <!-- On phones, the bar at the bottom of the screen has these buttons. -->
+    <div class="mt-8 hidden flex-wrap gap-4 sm:flex">
+      <a href={business.directionsUrl} class="button bg-sun text-ink hover:bg-sun-light">
+        {en.common.directions}
+      </a>
+      <a href={business.phone.href} class="button border-2 border-white hover:bg-brand-dark">
+        {en.common.call}
+      </a>
+    </div>
+  </div>
+  <slot />
+</section>

@@ -38,6 +38,8 @@ Do not publish prices from reviews. They conflict and may be out of date.
 Until the owner answers, the page shows made-up sample prices, machine sizes and
 a wash and fold minimum, all labeled "Sample". They live in `src/data/prices.ts`.
 The Contact page shows a sample email address, set in `src/data/business.ts`.
+The FAQ shows sample answers about payment, unused card balance, last wash and
+dry times, machine problems and wash and fold time, set in `src/data/answers.ts`.
 
 | Service | Price | Status |
 | --- | --- | --- |

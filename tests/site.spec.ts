@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { answers } from '../src/data/answers';
 import { business } from '../src/data/business';
 import { prices } from '../src/data/prices';
 
@@ -8,6 +9,7 @@ const pages = [
   { path: '/', status: 200 },
   { path: '/services/', status: 200 },
   { path: '/contact/', status: 200 },
+  { path: '/faq/', status: 200 },
   { path: '/missing-page', status: 404 },
 ];
 
@@ -60,9 +62,11 @@ for (const { path, status } of pages) {
 }
 
 // Made-up data must be labeled, and keeps the whole site out of search engines.
+const sampleAnswers = Object.values(answers).filter(({ sample }) => sample).length;
 const samples = [
   { path: '/services/', sample: prices.sample, labels: 4 },
   { path: '/contact/', sample: business.email.sample, labels: 1 },
+  { path: '/faq/', sample: sampleAnswers > 0, labels: sampleAnswers },
 ];
 
 for (const { path, sample, labels } of samples) {
@@ -92,6 +96,7 @@ test('the home page and menu lead to the other pages', async ({ page }) => {
     [/see prices/i, '/services/'],
     [/^(services and )?prices$/i, '/services/'],
     [/^contact( and hours)?$/i, '/contact/'],
+    [/^faq$/i, '/faq/'],
   ] as const) {
     await page.goto('/');
     await page.getByRole('link', { name }).click();

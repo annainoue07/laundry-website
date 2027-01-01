@@ -1,0 +1,72 @@
+---
+import PageHero from '../components/PageHero.astro';
+import SampleTag from '../components/SampleTag.astro';
+import { business } from '../data/business';
+import Base from '../layouts/Base.astro';
+import { en } from '../text/en';
+
+const { common, faq } = en;
+const hasSamples = faq.questions.some(({ sample }) => sample);
+---
+
+<Base title={faq.title} description={faq.description}>
+  <PageHero heading={faq.heading} intro={faq.intro}>
+    <svg
+      viewBox="0 0 220 220"
+      class="w-24 shrink-0 self-end pb-6 sm:w-44 sm:self-center sm:pb-0 lg:mr-[8vw] lg:w-52"
+      aria-hidden="true"
+    >
+      <circle cx="96" cy="118" r="84" fill="#6fb1ff"></circle>
+      <path d="M131 42a84 84 0 0 1-70 152.5a92 92 0 0 0 70-152.5" fill="#4a93ec"></path>
+      <path
+        d="M34 104a64 64 0 0 1 34-42"
+        fill="none"
+        stroke="#fff"
+        stroke-width="9"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M74 98c0-32 48-32 48-2 0 20-25 20-25 42"
+        fill="none"
+        stroke="#0c1f4a"
+        stroke-width="15"
+        stroke-linecap="round"
+      ></path>
+      <circle cx="97" cy="164" r="9.5" fill="#0c1f4a"></circle>
+      <circle cx="186" cy="52" r="27" fill="#ffd02e"></circle>
+      <path
+        d="M170 50a17 17 0 0 1 11-13"
+        fill="none"
+        stroke="#fff"
+        stroke-width="5"
+        stroke-linecap="round"
+      ></path>
+      <circle cx="196" cy="118" r="14" fill="#fff"></circle>
+    </svg>
+  </PageHero>
+
+  {hasSamples && (
+    <p id="sample-notice" class="gutter bg-ink py-4 text-lg font-semibold text-white">
+      {faq.sampleNotice}
+    </p>
+  )}
+
+  <dl class="gutter py-8 sm:py-14">
+    {faq.questions.map(({ question, answer, sample }) => (
+      <div class="grid gap-3 border-b border-ink/20 py-7 last:border-0 lg:grid-cols-2 lg:gap-12">
+        <dt class="text-xl font-bold text-balance sm:text-2xl">
+          {question}
+          <SampleTag show={sample} />
+        </dt>
+        <dd class="max-w-prose text-lg">{answer}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <section class="gutter flex flex-col gap-5 bg-sun py-12 sm:flex-row sm:items-center sm:justify-between">
+    <h2 class="text-3xl font-bold sm:text-4xl">{faq.moreHeading}</h2>
+    <a href={business.phone.href} class="button bg-brand text-white hover:bg-brand-dark">
+      {common.call}
+    </a>
+  </section>
+</Base>

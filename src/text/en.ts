@@ -1,3 +1,4 @@
+import { answers } from '../data/answers';
 import { business } from '../data/business';
 
 const { name, city, state, street, cityStateZip, phone, hours } = business;
@@ -17,6 +18,7 @@ export const en = {
     sample: 'Sample',
     contact: 'Contact and hours',
     contactShort: 'Contact',
+    faq: 'FAQ',
     directions: 'Get directions',
     call: `Call ${phone.display}`,
     callShort: 'Call',
@@ -75,6 +77,52 @@ export const en = {
     phoneHeading: 'Phone',
     emailHeading: 'Email',
     sampleNotice: 'This is a sample address, not a real one. Please call instead.',
+  },
+  faq: {
+    title: `Questions and answers | ${name}`,
+    description: `How to pay, last wash times, parking and help with machines at ${name} in ${city}, ${state}.`,
+    heading: 'Questions and answers',
+    intro: 'What to know before you come in.',
+    sampleNotice: 'Answers marked "Sample" are not confirmed yet. Please call to check.',
+    questions: [
+      {
+        question: 'When are you open?',
+        answer: `${hours.days}, ${times}.`,
+        sample: false,
+      },
+      {
+        question: 'What time are the last wash and last dry?',
+        answer: `Start your last wash by ${together(answers.lastLoads.wash)} and your last dry by ${together(answers.lastLoads.dry)}.`,
+        sample: answers.lastLoads.sample,
+      },
+      {
+        question: 'How do I pay?',
+        answer: 'The machines take a reloadable card. Add cash to the card, then use it to pay.',
+        sample: answers.payment.sample,
+      },
+      {
+        question: 'What happens to money left on my card?',
+        answer: 'It stays on the card for your next visit.',
+        sample: answers.balance.sample,
+      },
+      {
+        question: 'What if a machine has a problem?',
+        answer: `Note the machine number and call us at ${together(phone.display)}.`,
+        sample: answers.problems.sample,
+      },
+      {
+        question: 'How long does wash and fold take?',
+        answer: `Laundry you drop off is ready ${answers.washAndFold.ready}.`,
+        sample: answers.washAndFold.sample,
+      },
+      {
+        question: 'Is there parking?',
+        answer: 'Yes. There is a wheelchair accessible parking lot.',
+        sample: false,
+      },
+      { question: 'Is there Wi-Fi?', answer: 'Yes.', sample: false },
+    ],
+    moreHeading: 'Have another question?',
   },
   notFound: {
     title: `Page not found | ${name}`,
