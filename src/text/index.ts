@@ -17,6 +17,8 @@ export function useLanguage(locale: string | undefined) {
 
   return {
     lang,
+    /** Whether this address is a page that exists in both languages. */
+    isTranslated: (pathname: string) => translated.includes(pathname.slice(prefix[lang].length)),
     text: languages[lang],
     /** The address of a page in this language. */
     link: (path: string) => prefix[lang] + path,

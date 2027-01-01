@@ -1,0 +1,36 @@
+---
+// Business details in the format Google reads (schema.org). Confirmed or listed
+// facts only: never add sample data here, because Google would show it as real.
+import { business } from '../data/business';
+import { useLanguage } from '../text';
+
+const { text, link } = useLanguage(Astro.currentLocale);
+const { email, hours } = business;
+
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'DryCleaningOrLaundry',
+  '@id': new URL('/#business', Astro.site),
+  name: business.name,
+  description: text.home.description,
+  url: new URL(link('/'), Astro.site),
+  image: new URL('/share.png', Astro.site),
+  telephone: business.phone.href.replace('tel:', ''),
+  ...(!email.sample && { email: email.address }),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.street,
+    addressLocality: business.city,
+    addressRegion: business.state,
+    postalCode: business.cityStateZip.slice(-5),
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    ...hours.schema,
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

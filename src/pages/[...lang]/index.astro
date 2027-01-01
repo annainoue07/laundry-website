@@ -1,5 +1,6 @@
 ---
 import MachineScene from '../../components/MachineScene.astro';
+import BusinessData from '../../components/BusinessData.astro';
 import ServiceIcon from '../../components/ServiceIcon.astro';
 import { business } from '../../data/business';
 import Base from '../../layouts/Base.astro';
@@ -12,6 +13,7 @@ const { common, home } = text;
 ---
 
 <Base title={home.title} description={home.description}>
+  <BusinessData slot="head" />
   <section class="on-dark grid border-b-8 border-ink bg-brand text-white lg:grid-cols-2 lg:items-end">
     <div class="gutter py-10 sm:py-14 lg:self-center lg:pr-8">
       <h1 class="max-w-xl text-4xl leading-[1.05] font-bold text-balance sm:text-5xl xl:text-6xl">

@@ -94,6 +94,12 @@ page, and a contact form (visitors call or message instead).
 - **Playwright**: automated checks in a real browser
 - **Cloudflare Workers static hosting**: no server or database
 
+## Launch steps
+
+1. Replace all sample data, and have the Spanish draft checked.
+2. Connect the domain in Cloudflare, and set it as `site` in `astro.config.mjs`.
+3. Remove the `noindex` tag from `src/layouts/Base.astro`, with the owner's approval.
+
 ## Done means
 
 - [ ] Every page works at 375 px and 1280 px wide with no sideways scrolling

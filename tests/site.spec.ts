@@ -135,3 +135,38 @@ test('the language link opens the same page in the other language', async ({ pag
   await page.getByRole('link', { name: es.common.languageName }).click();
   await expect(page).toHaveURL('/es/');
 });
+
+test('search engines get the business details, without sample data', async ({ page }) => {
+  for (const { prefix } of languages) {
+    await page.goto(`${prefix}/`);
+    const json = await page.locator('script[type="application/ld+json"]').textContent();
+    const data = JSON.parse(json ?? '');
+    expect(data).toMatchObject({
+      '@type': 'DryCleaningOrLaundry',
+      name: business.name,
+      telephone: business.phone.href.replace('tel:', ''),
+      address: { streetAddress: business.street, postalCode: '91206' },
+    });
+    expect(data.openingHoursSpecification.dayOfWeek).toHaveLength(7);
+    expect(data.email).toBe(business.email.sample ? undefined : business.email.address);
+  }
+});
+
+test('shared links have a title, picture and both languages', async ({ page, request }) => {
+  for (const { path, status } of pages) {
+    await page.goto(path);
+    const content = (name: string) =>
+      page.locator(`meta[property="og:${name}"]`).getAttribute('content');
+    expect(await content('title')).toBe(await page.title());
+    const image = await request.get(new URL((await content('image')) ?? '').pathname);
+    expect(image.headers()['content-type']).toBe('image/png');
+
+    const found = status === 200;
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(found ? 1 : 0);
+    for (const link of await page.locator('link[rel="alternate"]').all()) {
+      const address = new URL((await link.getAttribute('href')) ?? '').pathname;
+      expect((await request.get(address)).status()).toBe(200);
+    }
+    await expect(page.locator('link[rel="alternate"]')).toHaveCount(found ? 2 : 0);
+  }
+});
