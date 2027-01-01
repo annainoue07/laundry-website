@@ -24,6 +24,7 @@ export const es: Text = {
     draftNotice: 'Borrador: falta que una persona que hable español revise esta traducción.',
     skip: 'Ir al contenido',
     nav: 'Principal',
+    home: 'Inicio',
     services: 'Servicios y precios',
     servicesShort: 'Precios',
     sample: 'Ejemplo',

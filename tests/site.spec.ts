@@ -108,8 +108,9 @@ test('the contact email is a link only when it is real', async ({ page }) => {
 for (const { lang, prefix, text } of languages) {
   test(`the ${lang} home page and menu lead to the other pages`, async ({ page }) => {
     const { seePrices } = text.home;
-    const { services, servicesShort, contact, contactShort, faq } = text.common;
+    const { home, services, servicesShort, contact, contactShort, faq } = text.common;
     for (const [names, path] of [
+      [[home], '/'],
       [[seePrices], '/services/'],
       [[services, servicesShort], '/services/'],
       [[contact, contactShort], '/contact/'],
