@@ -1,9 +1,14 @@
 ---
-import { prices } from '../data/prices';
 import { en } from '../text/en';
+
+interface Props {
+  show: boolean;
+}
+
+const { show } = Astro.props;
 ---
 
-{prices.sample && (
+{show && (
   <span class="ml-2 inline-block rounded-md bg-ink px-2 py-0.5 align-middle text-sm font-semibold text-white">
     {en.common.sample}
   </span>
