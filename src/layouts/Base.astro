@@ -30,7 +30,7 @@ const text = en.common;
     >
       {text.skip}
     </a>
-    <header class="gutter sticky top-0 z-10 flex min-h-16 items-center justify-between gap-4 bg-white">
+    <header class="gutter flex flex-col bg-white py-1 sm:sticky sm:top-0 sm:z-10 sm:min-h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <a href="/" class="flex min-h-11 items-center gap-2 text-lg font-bold whitespace-nowrap">
         <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
           <circle cx="16" cy="16" r="16" fill="#1650cf"></circle>
@@ -39,7 +39,7 @@ const text = en.common;
         </svg>
         {business.name}
       </a>
-      <nav aria-label={text.nav} class="flex gap-5 text-sm font-medium sm:gap-8 sm:text-base">
+      <nav aria-label={text.nav} class="flex gap-7 font-medium sm:gap-8">
         <a
           href="/services/"
           aria-current={Astro.url.pathname.startsWith('/services') ? 'page' : undefined}
@@ -55,6 +55,13 @@ const text = en.common;
         >
           <span class="sm:hidden">{text.contactShort}</span>
           <span class="hidden sm:inline">{text.contact}</span>
+        </a>
+        <a
+          href="/faq/"
+          aria-current={Astro.url.pathname.startsWith('/faq') ? 'page' : undefined}
+          class="flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline"
+        >
+          {text.faq}
         </a>
       </nav>
     </header>

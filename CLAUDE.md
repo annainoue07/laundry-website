@@ -41,8 +41,9 @@ Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
   missing, add it to "Questions for the owner" in `SPEC.md`. Exception, agreed by
   the project lead: made-up sample data may fill a gap until the owner answers, if
   the page visibly labels it "Sample". Never launch with samples.
-- Facts that appear on the site live in `src/data/business.ts`, and prices in
-  `src/data/prices.ts`. Do not repeat them in pages.
+- Facts that appear on the site live in `src/data/business.ts`, prices in
+  `src/data/prices.ts` and FAQ details in `src/data/answers.ts`. Do not repeat
+  them in pages.
 - When the owner confirms a fact, update its status in `SPEC.md` too.
 - Do not use photos or review text from Google or Yelp.
 - Keep the `noindex` tag until launch.

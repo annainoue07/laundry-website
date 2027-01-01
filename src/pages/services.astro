@@ -1,28 +1,17 @@
 ---
+import PageHero from '../components/PageHero.astro';
 import SampleTag from '../components/SampleTag.astro';
-import { business } from '../data/business';
 import { formatPrice, prices } from '../data/prices';
 import Base from '../layouts/Base.astro';
 import { en } from '../text/en';
 
-const { common, services } = en;
+const { services } = en;
 const { washers, dryer, washAndFold, supplies } = prices;
 const largest = Math.max(...washers.map(({ pounds }) => pounds));
 ---
 
 <Base title={services.title} description={services.description}>
-  <section class="on-dark gutter border-b-8 border-ink bg-brand py-10 text-white sm:py-14">
-    <h1 class="text-4xl leading-[1.05] font-bold sm:text-5xl">{services.heading}</h1>
-    <p class="mt-4 max-w-xl text-lg sm:text-xl">{services.intro}</p>
-    <div class="mt-8 hidden flex-wrap gap-4 sm:flex">
-      <a href={business.directionsUrl} class="button bg-sun text-ink hover:bg-sun-light">
-        {common.directions}
-      </a>
-      <a href={business.phone.href} class="button border-2 border-white hover:bg-brand-dark">
-        {common.call}
-      </a>
-    </div>
-  </section>
+  <PageHero heading={services.heading} intro={services.intro} />
 
   {prices.sample && (
     <p id="sample-notice" class="gutter bg-ink py-4 text-lg font-semibold text-white">
