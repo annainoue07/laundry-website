@@ -1,6 +1,6 @@
 ---
 import { business } from '../data/business';
-import { en } from '../text/en';
+import { useLanguage } from '../text';
 import '../styles/global.css';
 
 interface Props {
@@ -9,11 +9,18 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const text = en.common;
+const { lang, text, link, otherLanguage } = useLanguage(Astro.currentLocale);
+const { common } = text;
+const other = otherLanguage(Astro.url.pathname);
+const menu = [
+  { href: link('/services/'), short: common.servicesShort, full: common.services },
+  { href: link('/contact/'), short: common.contactShort, full: common.contact },
+  { href: link('/faq/'), short: common.faq, full: common.faq },
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,10 +35,13 @@ const text = en.common;
       href="#content"
       class="button sr-only bg-sun focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-20 focus:px-6 focus:py-2"
     >
-      {text.skip}
+      {common.skip}
     </a>
-    <header class="gutter flex flex-col bg-white py-1 sm:sticky sm:top-0 sm:z-10 sm:min-h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-      <a href="/" class="flex min-h-11 items-center gap-2 text-lg font-bold whitespace-nowrap">
+    <header class="gutter flex flex-wrap items-center justify-between gap-x-4 bg-white py-1 sm:sticky sm:top-0 sm:z-10 sm:min-h-16">
+      <a
+        href={link('/')}
+        class="flex sm:mr-auto min-h-11 items-center gap-2 text-lg font-bold whitespace-nowrap"
+      >
         <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
           <circle cx="16" cy="16" r="16" fill="#1650cf"></circle>
           <circle cx="16" cy="16" r="10.5" fill="#fff"></circle>
@@ -39,33 +49,36 @@ const text = en.common;
         </svg>
         {business.name}
       </a>
-      <nav aria-label={text.nav} class="flex gap-7 font-medium sm:gap-8">
-        <a
-          href="/services/"
-          aria-current={Astro.url.pathname.startsWith('/services') ? 'page' : undefined}
-          class="flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline"
-        >
-          <span class="sm:hidden">{text.servicesShort}</span>
-          <span class="hidden sm:inline">{text.services}</span>
-        </a>
-        <a
-          href="/contact/"
-          aria-current={Astro.url.pathname.startsWith('/contact') ? 'page' : undefined}
-          class="flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline"
-        >
-          <span class="sm:hidden">{text.contactShort}</span>
-          <span class="hidden sm:inline">{text.contact}</span>
-        </a>
-        <a
-          href="/faq/"
-          aria-current={Astro.url.pathname.startsWith('/faq') ? 'page' : undefined}
-          class="flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline"
-        >
-          {text.faq}
-        </a>
+      <nav
+        aria-label={common.nav}
+        class="order-last flex w-full gap-7 font-medium sm:order-none sm:mr-4 sm:w-auto sm:gap-8"
+      >
+        {menu.map(({ href, short, full }) => (
+          <a
+            href={href}
+            aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}
+            class="flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline"
+          >
+            <span class="lg:hidden">{short}</span>
+            <span class="hidden lg:inline">{full}</span>
+          </a>
+        ))}
       </nav>
+      <a
+        href={other.href}
+        lang={other.lang}
+        hreflang={other.lang}
+        class="flex min-h-11 items-center font-medium underline underline-offset-4 hover:no-underline"
+      >
+        {other.name}
+      </a>
     </header>
     <main id="content" tabindex="-1" class="flex grow flex-col outline-none">
+      {common.draftNotice && (
+        <p id="draft-notice" class="gutter border-t border-ink/15 py-2 text-sm">
+          {common.draftNotice}
+        </p>
+      )}
       <slot />
     </main>
     <footer class="on-dark gutter flex flex-col gap-2 bg-ink py-10 text-white sm:flex-row sm:justify-between">
@@ -76,10 +89,10 @@ const text = en.common;
     </footer>
     <div class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-2 gap-3 border-t border-ink/15 bg-white p-3 sm:hidden">
       <a href={business.directionsUrl} class="button bg-brand px-3 text-white">
-        {text.directions}
+        {common.directions}
       </a>
       <a href={business.phone.href} class="button border-2 border-brand px-3 text-brand">
-        {text.callShort}
+        {common.callShort}
       </a>
     </div>
   </body>

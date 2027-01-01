@@ -51,8 +51,9 @@ Use pnpm, never npm or yarn. Keep TypeScript on version 6, because
 ## Languages
 
 - English, Spanish and Armenian. Write English first.
-- Page text lives in `src/text/en.ts`, separate from layout, so every page can be
-  translated.
+- Page text lives in `src/text/en.ts` and `src/text/es.ts`, separate from layout.
+  Change both together. Each file in `src/pages/[...lang]/` builds every language.
+- Armenian is not started. Ask the project lead before adding it.
 - Mark Spanish and Armenian text as a draft until a fluent speaker checks it.
 
 ## Workflow

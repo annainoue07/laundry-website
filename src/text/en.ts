@@ -8,9 +8,11 @@ const times = `${together(hours.opens)} to ${hours.closes}`;
 
 const access = 'Wheelchair accessible entrance and parking lot';
 
-// All English page text. Spanish and Armenian will each get a file like this.
+// All English page text. `es.ts` has the same text in Spanish.
 export const en = {
   common: {
+    languageName: 'English',
+    draftNotice: '',
     skip: 'Skip to content',
     nav: 'Main',
     services: 'Services and prices',
@@ -30,13 +32,13 @@ export const en = {
     intro: `${name} is a self-service laundromat on ${together(street.replace(/^\d+ /, ''))}, open ${hours.days.toLowerCase()}.`,
     servicesHeading: 'What you can do here',
     services: [
-      { icon: 'washer', name: 'Wash', detail: 'Self-service washers in several sizes.' },
-      { icon: 'dryer', name: 'Dry', detail: 'Self-service dryers.' },
-      { icon: 'fold', name: 'Wash and fold', detail: 'Drop off your laundry.' },
-      { icon: 'detergent', name: 'Supplies', detail: 'Detergent and laundry supplies.' },
+      { icon: 'washer' as const, name: 'Wash', detail: 'Self-service washers in several sizes.' },
+      { icon: 'dryer' as const, name: 'Dry', detail: 'Self-service dryers.' },
+      { icon: 'fold' as const, name: 'Wash and fold', detail: 'Drop off your laundry.' },
+      { icon: 'detergent' as const, name: 'Supplies', detail: 'Detergent and laundry supplies.' },
     ],
     seePrices: 'See prices',
-    days: hours.days,
+    days: hours.days as string,
     times,
     addressHeading: 'Address',
     phoneHeading: 'Phone',
@@ -70,7 +72,7 @@ export const en = {
     heading: 'Contact and hours',
     intro: `Call us, or come by at ${together(street)} in ${city}.`,
     hoursHeading: 'Opening hours',
-    days: hours.days,
+    days: hours.days as string,
     times,
     addressHeading: 'Address',
     access,
@@ -131,4 +133,6 @@ export const en = {
     intro: 'The page may have moved, or the address may be mistyped.',
     home: 'Go to the home page',
   },
-} as const;
+};
+
+export type Text = typeof en;

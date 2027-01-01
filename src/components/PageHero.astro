@@ -1,6 +1,6 @@
 ---
 import { business } from '../data/business';
-import { en } from '../text/en';
+import { useLanguage } from '../text';
 
 interface Props {
   heading: string;
@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { heading, intro } = Astro.props;
+const { text } = useLanguage(Astro.currentLocale);
 ---
 
 <section class="on-dark gutter flex items-center justify-between gap-6 overflow-hidden border-b-8 border-ink bg-brand text-white">
@@ -17,10 +18,10 @@ const { heading, intro } = Astro.props;
     <!-- On phones, the bar at the bottom of the screen has these buttons. -->
     <div class="mt-8 hidden flex-wrap gap-4 sm:flex">
       <a href={business.directionsUrl} class="button bg-sun text-ink hover:bg-sun-light">
-        {en.common.directions}
+        {text.common.directions}
       </a>
       <a href={business.phone.href} class="button border-2 border-white hover:bg-brand-dark">
-        {en.common.call}
+        {text.common.call}
       </a>
     </div>
   </div>
