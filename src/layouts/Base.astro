@@ -14,10 +14,10 @@ const { lang, text, link, otherLanguage } = useLanguage(Astro.currentLocale);
 const { common } = text;
 const other = otherLanguage(Astro.url.pathname);
 const menu = [
-  { href: link('/'), short: common.home, full: common.home },
-  { href: link('/services/'), short: common.servicesShort, full: common.services },
-  { href: link('/contact/'), short: common.contactShort, full: common.contact },
-  { href: link('/faq/'), short: common.faq, full: common.faq },
+  { href: link('/'), name: common.home },
+  { href: link('/services/'), name: common.services },
+  { href: link('/contact/'), name: common.contact },
+  { href: link('/faq/'), name: common.faq },
 ];
 ---
 
@@ -59,14 +59,13 @@ const menu = [
         aria-label={common.nav}
         class="order-last flex w-full flex-wrap gap-x-5 font-medium md:order-none md:mr-4 md:w-auto lg:gap-x-8"
       >
-        {menu.map(({ href, short, full }) => (
+        {menu.map(({ href, name }) => (
           <a
             href={href}
             aria-current={Astro.url.pathname === href ? 'page' : undefined}
             class="flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline"
           >
-            <span class="lg:hidden">{short}</span>
-            <span class="hidden lg:inline">{full}</span>
+            {name}
           </a>
         ))}
       </nav>
@@ -74,7 +73,7 @@ const menu = [
         href={other.href}
         lang={other.lang}
         hreflang={other.lang}
-        class="flex min-h-11 items-center font-medium underline underline-offset-4 hover:no-underline"
+        class="flex min-h-10 items-center rounded-lg border border-ink/50 px-3 font-medium hover:bg-ink hover:text-white"
       >
         {other.name}
       </a>
